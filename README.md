@@ -1,123 +1,127 @@
-# Quét mã QR Offline
+# Offline QR Scanner
 
-Chrome Extension (Manifest V3) gọn nhẹ, đọc mã QR trong ảnh, trên trang web hoặc trong một vùng bạn tự chọn trên màn hình. **Chạy hoàn toàn offline**: không gọi mạng, không thu thập dữ liệu.
+**English** | [Tiếng Việt](README.vi.md)
 
-**Trình duyệt hỗ trợ:** Google Chrome và các trình duyệt nhân Chromium (Microsoft Edge, Brave, Cốc Cốc, Opera…).
+A lightweight Chrome extension (Manifest V3) that reads QR codes from images, web pages, or any area you select on screen. **Works fully offline**: no network calls, no data collection.
 
----
+**Supported browsers:** Google Chrome and other Chromium-based browsers (Microsoft Edge, Brave, Cốc Cốc, Opera…).
 
-## Tính năng chính
-
-- **Kéo khung chọn vùng:** Nhấn <kbd>Alt+Shift+S</kbd>, trang tối đi, kéo một khung quanh mã QR. Đây là cách đọc tốt nhất với mã nhỏ hoặc trang nhiều chữ. Hỗ trợ chuột, cảm ứng và bút; thoát bằng <kbd>Esc</kbd> hoặc nút **Huỷ**.
-- **Quét ảnh của bạn:** Kéo thả ảnh, chọn file, hoặc dán ảnh từ clipboard bằng <kbd>Ctrl+V</kbd>.
-- **Quét ảnh trên web bằng chuột phải:** Chọn **"Quét mã QR trong ảnh này"**. Khi offline không tải lại được ảnh, extension tự cắt đúng vùng ảnh đó trên màn hình để quét.
-- **Quét cả màn hình tab:** Tìm mọi mã QR đang hiện trên trang.
-- **Đọc nhiều mã cùng lúc:** Một ảnh có nhiều mã QR sẽ trả về đủ tất cả.
-- **Giải mã nhiều lượt cho ảnh khó:** Tự thử thêm viền trắng, phóng to, tăng tương phản (ngưỡng Otsu) và thu nhỏ khử nhiễu khi lượt đầu không đọc được. Dùng bộ đọc `BarcodeDetector` có sẵn của Chrome nếu hệ điều hành hỗ trợ, nếu không thì dùng thư viện `jsQR` đóng gói kèm.
-- **Nhận diện nội dung:** Liên kết, Wi‑Fi (hiện tên mạng và mật khẩu, có nút chép mật khẩu), mã thanh toán VietQR/EMVCo, email, số điện thoại, SMS, danh thiếp (vCard), văn bản.
-- **Cảnh báo link nguy hiểm:** Báo trước khi mở link dùng `http://` không mã hoá, tên miền ký tự quốc tế có thể giả mạo (`xn--…`), link rút gọn (`bit.ly`, `tinyurl.com`, `t.co`…), hoặc link có ký tự `@` đánh lừa tên miền.
-- **Chặn scheme nguy hiểm:** Không bao giờ mở link `javascript:`, `data:`, `file:`, `vbscript:`, `blob:`.
-- **Link không tự mở:** Chỉ mở khi bạn bấm nút.
-- **Lịch sử quét:** Lưu 50 kết quả gần nhất ngay trên máy, bấm vào một dòng để sao chép.
-- **Giao diện sáng/tối:** Tự đổi theo cài đặt hệ điều hành.
-- **Báo khi gặp trang bị chặn:** Hiện thông báo và dấu <kbd>!</kbd> trên biểu tượng khi bạn dùng trên trang `chrome://` hoặc Cửa hàng Chrome.
+> The extension's interface is in Vietnamese. Menu labels are quoted below with an English translation.
 
 ---
 
-## Cài đặt
+## Key features
 
-1. Tải file `qr-scanner-extension.zip` và **giải nén** ra một thư mục.
-2. Mở Chrome, vào `chrome://extensions/` (Edge: `edge://extensions/`).
-3. Bật **Developer mode** (Chế độ dành cho nhà phát triển) ở góc trên bên phải.
-4. Bấm **Load unpacked** (Tải tiện ích đã giải nén) và chọn **thư mục chứa file `manifest.json`**.
-5. Bấm biểu tượng mảnh ghép 🧩 trên thanh công cụ rồi **ghim** 📌 *Quét mã QR Offline*.
-
-> **Lưu ý:**
-> - Nút **Load unpacked** không nhận file `.zip`, bạn phải chọn thư mục đã giải nén.
-> - Khi cập nhật bản mới: chép đè thư mục cũ rồi bấm nút tải lại ↻ trên thẻ extension.
-> - Muốn quét trên file HTML mở từ máy (`file://`): vào **Chi tiết** của extension và bật **Cho phép truy cập URL tệp**.
+- **Area snipping:** Press <kbd>Alt+Shift+S</kbd>, the page dims, and you drag a box around the QR code. This is the most reliable way to read small codes or codes on busy pages. Works with mouse, touch and pen; cancel with <kbd>Esc</kbd> or the **Huỷ** (Cancel) button.
+- **Scan your own images:** Drag and drop, pick a file, or paste from the clipboard with <kbd>Ctrl+V</kbd>.
+- **Right-click scan on web images:** Choose **"Quét mã QR trong ảnh này"** (Scan QR in this image). If you're offline and the original image can't be reloaded, the extension crops that image's area from a screenshot instead.
+- **Full-tab scan:** Finds every QR code currently visible on the page.
+- **Multiple codes at once:** An image containing several QR codes returns all of them.
+- **Multi-pass decoding for hard images:** When the first pass fails, it retries with a white quiet zone, upscaling, contrast stretching with Otsu thresholding, and noise-reducing downscaling. It uses Chrome's built-in `BarcodeDetector` when the operating system supports it, and the bundled `jsQR` library otherwise.
+- **Content detection:** Links, Wi‑Fi (shows network name and password, with a copy-password button), VietQR/EMVCo payment codes, email, phone, SMS, vCard contacts, and plain text.
+- **Risky link warnings:** Warns before opening links that use unencrypted `http://`, internationalized lookalike domains (`xn--…`), URL shorteners (`bit.ly`, `tinyurl.com`, `t.co`…), or an `@` that disguises the real domain.
+- **Dangerous scheme blocking:** Never opens `javascript:`, `data:`, `file:`, `vbscript:` or `blob:` links.
+- **No auto-open:** Links open only when you click the button.
+- **Scan history:** The last 50 results are stored locally; click a row to copy it.
+- **Light and dark mode:** Follows your operating system setting.
+- **Restricted page notice:** Shows a notification and a <kbd>!</kbd> badge when used on `chrome://` pages or the Chrome Web Store.
 
 ---
 
-## Cách dùng
+## Installation
 
-| Thao tác | Phím tắt / Cách gọi | Mô tả |
+1. Download `qr-scanner-extension.zip` and **unzip** it to a folder.
+2. Open Chrome and go to `chrome://extensions/` (Edge: `edge://extensions/`).
+3. Turn on **Developer mode** in the top-right corner.
+4. Click **Load unpacked** and select **the folder that contains `manifest.json`**.
+5. Click the puzzle-piece icon 🧩 in the toolbar and **pin** 📌 *Quét mã QR Offline*.
+
+> **Notes:**
+> - **Load unpacked** does not accept `.zip` files; you must select the unzipped folder.
+> - To update: overwrite the old folder, then click the reload button ↻ on the extension's card.
+> - To scan local HTML files (`file://`), open the extension's **Details** and enable **Allow access to file URLs**.
+
+---
+
+## Usage
+
+| Action | Shortcut / Trigger | Description |
 | :--- | :--- | :--- |
-| **Chọn vùng để quét** | <kbd>Alt+Shift+S</kbd>, nút trong popup, hoặc chuột phải → **Chọn vùng để quét QR…** | Trang tối đi; kéo khung quanh mã QR. Kết quả mở trong cửa sổ riêng. |
-| **Mở cửa sổ quét** | <kbd>Alt+Shift+Q</kbd> hoặc bấm biểu tượng | Kéo thả, chọn file hoặc dán ảnh (<kbd>Ctrl+V</kbd>). |
-| **Quét ảnh trên web** | Chuột phải vào ảnh → **Quét mã QR trong ảnh này** | Quét trực tiếp ảnh đó, không cần kéo khung. |
-| **Quét cả màn hình** | Nút **Quét cả màn hình tab**, hoặc chuột phải → **Quét mã QR trên cả màn hình tab** | Tìm mọi mã QR đang hiện trên trang. |
-| **Huỷ chọn vùng** | <kbd>Esc</kbd> hoặc nút **Huỷ** | Thoát khỏi chế độ kéo khung. Chạm nhầm (vùng quá nhỏ) thì được chọn lại. |
-| **Xem lịch sử** | Mục **Lịch sử quét** trong popup | Bấm một dòng để sao chép; có nút xoá lịch sử. |
+| **Snip an area** | <kbd>Alt+Shift+S</kbd>, the popup button, or right-click → **"Chọn vùng để quét QR…"** | The page dims; drag a box around the QR code. Results open in a separate window. |
+| **Open the scanner** | <kbd>Alt+Shift+Q</kbd> or click the icon | Drag and drop, pick a file, or paste an image (<kbd>Ctrl+V</kbd>). |
+| **Scan a web image** | Right-click an image → **"Quét mã QR trong ảnh này"** | Scans that image directly, no snipping needed. |
+| **Scan the whole tab** | **"Quét cả màn hình tab"** button, or right-click → **"Quét mã QR trên cả màn hình tab"** | Finds every QR code visible on the page. |
+| **Cancel snipping** | <kbd>Esc</kbd> or the **Huỷ** button | Exits snipping mode. A too-small selection (accidental tap) lets you try again. |
+| **View history** | **"Lịch sử quét"** section in the popup | Click a row to copy; includes a clear-history button. |
 
-Đổi phím tắt tại `chrome://extensions/shortcuts`.
+Change shortcuts at `chrome://extensions/shortcuts`.
 
 ---
 
-## Quyền truy cập và lý do
+## Permissions and why they're needed
 
-| Quyền | Dùng để |
+| Permission | Used for |
 | :--- | :--- |
-| `activeTab` | Chụp màn hình tab hiện tại khi bạn yêu cầu quét. |
-| `scripting` | Hiện khung chọn vùng trên trang và tìm vị trí ảnh được bấm chuột phải. |
-| `contextMenus` | Thêm các mục quét QR vào menu chuột phải. |
-| `storage` | Lưu lịch sử quét trên máy và chuyển ảnh sang cửa sổ kết quả. |
-| `notifications` | Báo khi trang không cho phép quét. |
-| `<all_urls>` (host) | Đọc lại ảnh gốc khi bạn chuột phải vào ảnh (kể cả ảnh từ tên miền khác), cho kết quả nét hơn ảnh chụp màn hình. Extension **không** đọc hay gửi nội dung trang đi đâu. |
+| `activeTab` | Capturing the current tab when you ask for a scan. |
+| `scripting` | Showing the snipping overlay and locating the right-clicked image on the page. |
+| `contextMenus` | Adding QR scan items to the right-click menu. |
+| `storage` | Keeping scan history on your device and passing images to the result window. |
+| `notifications` | Telling you when a page doesn't allow scanning. |
+| `<all_urls>` (host) | Reloading the original image when you right-click it (including images from other domains), which gives a sharper result than a screenshot. The extension does **not** read or send page content anywhere. |
 
 ---
 
-## Hạn chế đã biết
+## Known issues
 
-- **Mã QR rất nhỏ lại bị mờ** (mỗi ô khoảng 2px và nhoè) có thể không đọc được. Hãy phóng to trang (<kbd>Ctrl</kbd> + <kbd>+</kbd>) rồi kéo khung lại.
-- **Trang hệ thống** (`chrome://`, `edge://`) và **Cửa hàng Chrome** không cho extension chạy. Hãy chụp màn hình rồi dán vào popup bằng <kbd>Ctrl+V</kbd>.
-- **Ảnh nằm trong iframe** mà không tải lại được khi offline: extension quét cả màn hình tab thay vì cắt đúng vùng ảnh.
-- **`BarcodeDetector`** chỉ có sẵn trên macOS, ChromeOS và Android. Trên Windows/Linux, extension dùng `jsQR` (vẫn đọc được nhiều mã nhờ quét lặp).
-
----
-
-## Quyền riêng tư
-
-- **Không thu thập dữ liệu:** Không theo dõi, không thống kê, không gửi bất kỳ thông tin nào ra ngoài.
-- **Không phụ thuộc mạng:** Toàn bộ việc giải mã diễn ra trong trình duyệt bằng thư viện đóng gói sẵn (`lib/jsQR.js`).
-- **Dữ liệu nằm trên máy bạn:** Lịch sử quét lưu trong `chrome.storage.local`, xoá được bất cứ lúc nào. Ảnh chụp màn hình chỉ giữ tạm trong phiên làm việc và bị xoá ngay sau khi quét.
+- **Very small and blurry codes** (around 2px per module and smeared) may not decode. Zoom in on the page (<kbd>Ctrl</kbd> + <kbd>+</kbd>) and snip again.
+- **Browser system pages** (`chrome://`, `edge://`) and the **Chrome Web Store** don't allow extensions to run. Take a screenshot and paste it into the popup with <kbd>Ctrl+V</kbd>.
+- **Images inside iframes** that can't be reloaded offline: the extension scans the whole tab instead of cropping the exact image area.
+- **`BarcodeDetector`** is only built in on macOS, ChromeOS and Android. On Windows/Linux the extension uses `jsQR` (still finds multiple codes by scanning repeatedly).
 
 ---
 
-## Cấu trúc dự án
+## Privacy
+
+- **Zero data collection:** No tracking, no analytics, nothing sent anywhere.
+- **No network dependency:** All decoding happens in the browser using a bundled library (`lib/jsQR.js`).
+- **Your data stays on your device:** Scan history lives in `chrome.storage.local` and can be cleared at any time. Screenshots are held only temporarily for the current session and removed right after scanning.
+
+---
+
+## Project structure
 
 ```text
-├── manifest.json        Khai báo extension (MV3)
-├── background.js        Service worker: menu chuột phải, phím tắt, chụp màn hình
-├── snip.js              Lớp phủ kéo khung chọn vùng (chèn vào trang khi cần)
-├── qr.js                Bộ giải mã nhiều lượt + phân loại nội dung + kiểm tra link
-├── ui.js                Hiển thị kết quả và lịch sử
-├── popup.html / .js     Cửa sổ khi bấm biểu tượng
-├── result.html / .js    Cửa sổ kết quả cho chọn vùng / chuột phải
-├── style.css            Giao diện (sáng/tối)
-├── lib/jsQR.js          Thư viện giải mã QR (Apache-2.0)
-└── icons/               Biểu tượng
+├── manifest.json        Extension manifest (MV3)
+├── background.js        Service worker: context menus, shortcuts, tab capture
+├── snip.js              Snipping overlay (injected into the page on demand)
+├── qr.js                Multi-pass decoder + content classification + link checks
+├── ui.js                Result and history rendering
+├── popup.html / .js     Window shown when you click the icon
+├── result.html / .js    Result window for snipping / right-click scans
+├── style.css            Styles (light/dark)
+├── lib/jsQR.js          QR decoding library (Apache-2.0)
+└── icons/               Icons
 ```
 
 ---
 
-## Phát triển
+## Development
 
-1. Sửa code trong thư mục dự án.
-2. Vào `chrome://extensions/` và bấm nút tải lại ↻ trên thẻ extension.
-3. Lỗi của service worker xem ở liên kết **service worker** trên thẻ extension; lỗi của popup thì chuột phải vào popup → **Kiểm tra**.
-
----
-
-## Ghi công
-
-- [**jsQR**](https://github.com/cozmo/jsQR) của Cosmo Wolfe, giấy phép Apache 2.0 (xem `lib/jsQR-LICENSE`).
-- Ý tưởng kéo khung chọn vùng, các lượt giải mã tăng cường và cảnh báo link tham khảo từ [**QR Snip**](https://github.com/IsaacJoel06/qr-snip) của Isaac Joel Mithran, giấy phép MIT.
-
-Chi tiết trong [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+1. Edit the code in the project folder.
+2. Go to `chrome://extensions/` and click the reload button ↻ on the extension's card.
+3. Service worker errors are under the **service worker** link on the extension's card; for the popup, right-click it → **Inspect**.
 
 ---
 
-## Giấy phép
+## Credits
 
-Phát hành theo [Giấy phép MIT](LICENSE).
+- [**jsQR**](https://github.com/cozmo/jsQR) by Cosmo Wolfe, Apache License 2.0 (see `lib/jsQR-LICENSE`).
+- Area snipping, the enhanced decoding passes and link warnings were inspired by [**QR Snip**](https://github.com/IsaacJoel06/qr-snip) by Isaac Joel Mithran, MIT License.
+
+Details in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+
+---
+
+## License
+
+Distributed under the [MIT License](LICENSE).
