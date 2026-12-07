@@ -1,0 +1,76 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; width: 380px; font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
+  color: #1f2937; background: #f8fafc;
+}
+body.page { width: auto; min-height: 100vh; }
+header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; background: #2563eb; color: #fff; }
+header img { width: 22px; height: 22px; }
+header h1 { margin: 0; font-size: 15px; font-weight: 600; }
+header .off { margin-left: auto; font-size: 11px; background: rgba(255,255,255,.2); padding: 2px 8px; border-radius: 99px; }
+main { padding: 12px 14px; }
+.drop {
+  border: 2px dashed #93c5fd; border-radius: 10px; background: #eff6ff; padding: 18px 10px;
+  text-align: center; cursor: pointer; transition: .15s;
+}
+.drop.over { background: #dbeafe; border-color: #2563eb; }
+.drop strong { display: block; color: #1d4ed8; margin-bottom: 2px; }
+.drop small { color: #64748b; }
+.row { display: flex; gap: 8px; margin-top: 10px; }
+button {
+  font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1;
+  background: #fff; color: #1f2937; cursor: pointer;
+}
+button:hover { background: #f1f5f9; }
+button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+button.primary:hover { background: #1d4ed8; }
+.row button { flex: 1; }
+#preview { display: none; max-width: 100%; max-height: 180px; margin: 10px auto 0; border-radius: 8px; border: 1px solid #e2e8f0; }
+#results { margin-top: 10px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+.tag { display: inline-block; font-size: 11px; font-weight: 600; color: #1d4ed8; background: #dbeafe; padding: 1px 8px; border-radius: 99px; margin-bottom: 6px; }
+pre { margin: 0; white-space: pre-wrap; word-break: break-all; font: 13px/1.4 ui-monospace, Consolas, monospace; max-height: 180px; overflow: auto; }
+dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+dt { color: #64748b; } dd { margin: 0; word-break: break-all; font-weight: 500; }
+.actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.msg { padding: 8px 10px; border-radius: 8px; background: #f1f5f9; margin-bottom: 8px; font-size: 13px; }
+.msg.warn { background: #fef3c7; color: #92400e; }
+.msg.err { background: #fee2e2; color: #991b1b; }
+details { margin-top: 12px; }
+summary { cursor: pointer; color: #475569; font-weight: 600; font-size: 13px; }
+#history { max-height: 200px; overflow: auto; margin-top: 6px; }
+.hrow { display: flex; justify-content: space-between; gap: 8px; padding: 6px 4px; border-bottom: 1px solid #e2e8f0; cursor: pointer; font-size: 12px; }
+.hrow:hover { background: #f1f5f9; }
+.htext { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hdate { color: #94a3b8; flex-shrink: 0; }
+.muted { color: #94a3b8; font-size: 12px; padding: 4px; }
+.linkbtn { background: none; border: 0; color: #64748b; font-size: 12px; padding: 4px 0; text-decoration: underline; }
+button.danger { background: #fff; border-color: #f59e0b; color: #b45309; }
+button.danger:hover { background: #fffbeb; }
+.card .msg { margin: 8px 0 0; }
+.tag.blocked { color: #991b1b; background: #fee2e2; }
+.tag.pay, .tag.wifi { color: #065f46; background: #d1fae5; }
+
+/* Giao diện tối theo hệ điều hành */
+@media (prefers-color-scheme: dark) {
+  body { color: #e2e8f0; background: #0f172a; }
+  header { background: #1e40af; }
+  .drop { background: #172554; border-color: #1d4ed8; }
+  .drop.over { background: #1e3a8a; border-color: #60a5fa; }
+  .drop strong { color: #93c5fd; }
+  .drop small, dt, .hdate, .muted, .linkbtn, summary { color: #94a3b8; }
+  button { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+  button:hover { background: #273449; }
+  button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+  button.danger { background: #1e293b; border-color: #b45309; color: #fbbf24; }
+  .card { background: #1e293b; border-color: #334155; }
+  #preview { border-color: #334155; }
+  .tag { color: #bfdbfe; background: #1e3a8a; }
+  .tag.blocked { color: #fecaca; background: #7f1d1d; }
+  .tag.pay, .tag.wifi { color: #a7f3d0; background: #064e3b; }
+  .msg { background: #1e293b; }
+  .msg.warn { background: #422006; color: #fde68a; }
+  .msg.err { background: #450a0a; color: #fecaca; }
+  .hrow { border-color: #334155; }
+  .hrow:hover { background: #1e293b; }
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Quét mã QR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" alt="">
+    <h1>Quét mã QR</h1>
+    <span class="off">Offline</span>
+  </header>
+  <main>
+    <div class="drop" id="drop" tabindex="0">
+      <strong>Kéo thả ảnh vào đây</strong>
+      <small>hoặc bấm để chọn file · hoặc Ctrl+V để dán ảnh</small>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <div class="row">
+      <button class="primary" id="snip" title="Alt+Shift+S">Chọn vùng để quét</button>
+      <button id="scanTab">Quét cả màn hình tab</button>
+    </div>
+    <img id="preview" alt="">
+    <div id="results"></div>
+    <details id="histBox">
+      <summary>Lịch sử quét</summary>
+      <div id="history"></div>
+      <button class="linkbtn" id="clearHist">Xoá lịch sử</button>
+    </details>
+  </main>
+  <script src="lib/jsQR.js"></script>
+  <script src="qr.js"></script>
+  <script src="ui.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
