@@ -200,7 +200,7 @@ const QR = (() => {
     const t = text.trim();
     const link = checkUrl(t);
     if (link && link.blocked) return { kind: "blocked", label: "Bị chặn", scheme: link.scheme };
-    if (link) return { kind: "url", label: "Liên kết", href: link.href, warnings: link.warnings };
+    if (link) return { kind: "url", label: "Liên kết", href: link.href, host: link.host, warnings: link.warnings };
     if (/^WIFI:/i.test(t)) {
       const get = (k) => {
         const m = t.match(new RegExp("[:;]" + k + ":((?:\\\\.|[^;])*)", "i"));

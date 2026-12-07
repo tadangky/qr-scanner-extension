@@ -71,3 +71,8 @@ async function loadBitmap(src) {
   }
   await UI.addHistory(pick.results);
 })();
+
+// Esc đóng cửa sổ kết quả
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") window.close();
+});

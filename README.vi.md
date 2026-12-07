@@ -10,7 +10,7 @@ Chrome Extension (Manifest V3) gọn nhẹ, đọc mã QR trong ảnh, trên tra
 
 ## Tính năng chính
 
-- **Kéo khung chọn vùng:** Nhấn <kbd>Alt+Shift+S</kbd>, trang tối đi, kéo một khung quanh mã QR. Đây là cách đọc tốt nhất với mã nhỏ hoặc trang nhiều chữ. Hỗ trợ chuột, cảm ứng và bút; thoát bằng <kbd>Esc</kbd> hoặc nút **Huỷ**.
+- **Kéo khung chọn vùng:** Nhấn <kbd>Alt+Shift+S</kbd>, trang tối đi, kéo một khung quanh mã QR. Đây là cách đọc tốt nhất với mã nhỏ hoặc trang nhiều chữ. Hỗ trợ chuột, cảm ứng và bút (trang không bị cuộn khi kéo, các nút bấm cao tối thiểu 44px); thoát bằng <kbd>Esc</kbd> hoặc nút **Huỷ**.
 - **Quét ảnh của bạn:** Kéo thả ảnh, chọn file, hoặc dán ảnh từ clipboard bằng <kbd>Ctrl+V</kbd>.
 - **Quét ảnh trên web bằng chuột phải:** Chọn **"Quét mã QR trong ảnh này"**. Khi offline không tải lại được ảnh, extension tự cắt đúng vùng ảnh đó trên màn hình để quét.
 - **Quét cả màn hình tab:** Tìm mọi mã QR đang hiện trên trang.
@@ -19,9 +19,9 @@ Chrome Extension (Manifest V3) gọn nhẹ, đọc mã QR trong ảnh, trên tra
 - **Nhận diện nội dung:** Liên kết, Wi‑Fi (hiện tên mạng và mật khẩu, có nút chép mật khẩu), mã thanh toán VietQR/EMVCo, email, số điện thoại, SMS, danh thiếp (vCard), văn bản.
 - **Cảnh báo link nguy hiểm:** Báo trước khi mở link dùng `http://` không mã hoá, tên miền ký tự quốc tế có thể giả mạo (`xn--…`), link rút gọn (`bit.ly`, `tinyurl.com`, `t.co`…), hoặc link có ký tự `@` đánh lừa tên miền.
 - **Chặn scheme nguy hiểm:** Không bao giờ mở link `javascript:`, `data:`, `file:`, `vbscript:`, `blob:`.
-- **Link không tự mở:** Chỉ mở khi bạn bấm nút.
+- **Link không tự mở:** Chỉ mở khi bạn bấm nút. Tên miền thật được in đậm để dễ nhận ra trang giả mạo.
 - **Lịch sử quét:** Lưu 50 kết quả gần nhất ngay trên máy, bấm vào một dòng để sao chép.
-- **Giao diện sáng/tối:** Tự đổi theo cài đặt hệ điều hành.
+- **Giao diện sáng/tối:** Bấm nút 🌓 / 🌙 / ☀️ trên đầu cửa sổ để chọn Tự động (theo hệ điều hành), Tối hoặc Sáng; lựa chọn được ghi nhớ.
 - **Báo khi gặp trang bị chặn:** Hiện thông báo và dấu <kbd>!</kbd> trên biểu tượng khi bạn dùng trên trang `chrome://` hoặc Cửa hàng Chrome.
 
 ---
@@ -50,6 +50,8 @@ Chrome Extension (Manifest V3) gọn nhẹ, đọc mã QR trong ảnh, trên tra
 | **Quét ảnh trên web** | Chuột phải vào ảnh → **Quét mã QR trong ảnh này** | Quét trực tiếp ảnh đó, không cần kéo khung. |
 | **Quét cả màn hình** | Nút **Quét cả màn hình tab**, hoặc chuột phải → **Quét mã QR trên cả màn hình tab** | Tìm mọi mã QR đang hiện trên trang. |
 | **Huỷ chọn vùng** | <kbd>Esc</kbd> hoặc nút **Huỷ** | Thoát khỏi chế độ kéo khung. Chạm nhầm (vùng quá nhỏ) thì được chọn lại. |
+| **Đóng cửa sổ kết quả** | <kbd>Esc</kbd> | Đóng cửa sổ kết quả sau khi chọn vùng / chuột phải. |
+| **Đổi giao diện** | Nút 🌓 / 🌙 / ☀️ ở góc trên | Chuyển giữa Tự động, Tối và Sáng. |
 | **Xem lịch sử** | Mục **Lịch sử quét** trong popup | Bấm một dòng để sao chép; có nút xoá lịch sử. |
 
 Đổi phím tắt tại `chrome://extensions/shortcuts`.
@@ -96,6 +98,7 @@ Chrome Extension (Manifest V3) gọn nhẹ, đọc mã QR trong ảnh, trên tra
 ├── ui.js                Hiển thị kết quả và lịch sử
 ├── popup.html / .js     Cửa sổ khi bấm biểu tượng
 ├── result.html / .js    Cửa sổ kết quả cho chọn vùng / chuột phải
+├── theme.js             Chọn giao diện sáng/tối/tự động
 ├── style.css            Giao diện (sáng/tối)
 ├── lib/jsQR.js          Thư viện giải mã QR (Apache-2.0)
 └── icons/               Biểu tượng

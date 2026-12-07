@@ -16,11 +16,11 @@
     .bar { position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
            display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px;
            background: #1e293b; color: #fff; border-radius: 999px; cursor: default;
-           box-shadow: 0 6px 24px rgba(0,0,0,.3); }
+           box-shadow: 0 6px 24px rgba(0,0,0,.3); pointer-events: none; }
     .ov.drag .bar { opacity: 0; pointer-events: none; }
     kbd { background: #334155; border-radius: 4px; padding: 1px 6px; font: 12px ui-monospace, monospace; }
-    button { all: unset; cursor: pointer; background: #ef4444; color: #fff; padding: 8px 14px;
-             border-radius: 999px; font-weight: 600; min-height: 20px; }
+    button { all: unset; pointer-events: auto; cursor: pointer; background: #ef4444; color: #fff; padding: 12px 18px;
+             border-radius: 999px; font-weight: 600; line-height: 20px; }
     button:hover { background: #dc2626; }
   `;
 
@@ -35,7 +35,6 @@
     const ov = root.querySelector(".ov");
     const box = root.querySelector(".box");
     const size = root.querySelector(".size");
-    const bar = root.querySelector(".bar");
     document.documentElement.appendChild(host);
 
     let start = null, pid = null, rect = null, done = false;
@@ -46,7 +45,11 @@
       window.removeEventListener("keydown", onKey, true);
       host.remove();
       // Đợi trang vẽ lại (bỏ lớp phủ) trước khi trả kết quả, để ảnh chụp không dính lớp phủ.
-      requestAnimationFrame(() => requestAnimationFrame(() => resolve(result)));
+      // requestAnimationFrame bị Chrome tạm dừng khi tab bị che, nên có thêm hẹn giờ dự phòng.
+      let sent = false;
+      const send = () => { if (!sent) { sent = true; resolve(result); } };
+      requestAnimationFrame(() => requestAnimationFrame(send));
+      setTimeout(send, 120);
     };
 
     const onKey = (e) => {
@@ -54,8 +57,10 @@
     };
     window.addEventListener("keydown", onKey, true);
 
-    bar.addEventListener("pointerdown", (e) => e.stopPropagation());
-    root.querySelector("button").addEventListener("click", (e) => { e.stopPropagation(); finish(null); });
+    // Thanh hướng dẫn cho chuột xuyên qua (kéo khung được cả khi mã QR nằm dưới nó); chỉ nút Huỷ chặn.
+    const cancel = root.querySelector("button");
+    cancel.addEventListener("pointerdown", (e) => e.stopPropagation());
+    cancel.addEventListener("click", (e) => { e.stopPropagation(); finish(null); });
 
     ov.addEventListener("pointerdown", (e) => {
       if ((e.pointerType === "mouse" && e.button !== 0) || pid !== null) return;

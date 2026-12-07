@@ -15,9 +15,10 @@ const UI = (() => {
   async function copy(text, btn) {
     try {
       await navigator.clipboard.writeText(text);
-      const old = btn.textContent;
+      if (!btn.dataset.label) btn.dataset.label = btn.textContent;
       btn.textContent = "Đã chép ✓";
-      setTimeout(() => (btn.textContent = old), 1200);
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => (btn.textContent = btn.dataset.label), 2000);
     } catch (e) {
       btn.textContent = "Lỗi chép";
     }
@@ -49,10 +50,13 @@ const UI = (() => {
         actions.append(b);
       }
     }
+    const domain = info.kind === "url"
+      ? el("div", { class: "domain" }, "Tên miền: ", el("b", {}, info.host))
+      : null;
     const body = info.fields
       ? el("dl", {}, ...info.fields.flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v || "—")]))
       : el("pre", {}, text);
-    return el("div", { class: "card" }, el("div", { class: "tag " + info.kind }, info.label), body, ...notes, actions);
+    return el("div", { class: "card" }, el("div", { class: "tag " + info.kind }, info.label), domain, body, ...notes, actions);
   }
 
   function showResults(container, results, emptyMsg) {

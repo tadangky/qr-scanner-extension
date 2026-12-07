@@ -43,12 +43,25 @@ function warnRestricted(tab) {
   }
 }
 
+// Chrome giới hạn ~2 lần chụp/giây, nên thử lại một lần nếu bị từ chối.
 async function captureTab(windowId) {
-  try {
-    return await chrome.tabs.captureVisibleTab(windowId, { format: "png" });
-  } catch (e) {
-    return null;
+  for (let i = 0; i < 2; i++) {
+    try {
+      return await chrome.tabs.captureVisibleTab(windowId, { format: "png" });
+    } catch (e) {
+      if (i === 0) await new Promise((r) => setTimeout(r, 600));
+    }
   }
+  return null;
+}
+
+function warnCaptureFailed() {
+  chrome.notifications.create({
+    type: "basic",
+    iconUrl: "icons/icon128.png",
+    title: "Không chụp được màn hình",
+    message: "Chrome chưa cho chụp tab lúc này. Hãy thử lại sau giây lát."
+  });
 }
 
 async function openResult(job) {
@@ -73,11 +86,12 @@ async function startSnip(tab) {
     });
     rect = res && res.result;
   } catch (e) {
+    console.warn("[QR] Không chèn được khung chọn:", e && e.message);
     return warnRestricted(tab); // vd. trang file:// chưa bật "Cho phép truy cập URL tệp"
   }
   if (!rect) return; // người dùng huỷ
   const screenshot = await captureTab(tab.windowId);
-  if (!screenshot) return warnRestricted(tab);
+  if (!screenshot) return warnCaptureFailed();
   await openResult({ type: "region", screenshot, rect, at: Date.now() });
 }
 

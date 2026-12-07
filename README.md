@@ -12,7 +12,7 @@ A lightweight Chrome extension (Manifest V3) that reads QR codes from images, we
 
 ## Key features
 
-- **Area snipping:** Press <kbd>Alt+Shift+S</kbd>, the page dims, and you drag a box around the QR code. This is the most reliable way to read small codes or codes on busy pages. Works with mouse, touch and pen; cancel with <kbd>Esc</kbd> or the **Huỷ** (Cancel) button.
+- **Area snipping:** Press <kbd>Alt+Shift+S</kbd>, the page dims, and you drag a box around the QR code. This is the most reliable way to read small codes or codes on busy pages. Works with mouse, touch and pen (the page doesn't scroll while dragging, and buttons are at least 44px tall); cancel with <kbd>Esc</kbd> or the **Huỷ** (Cancel) button.
 - **Scan your own images:** Drag and drop, pick a file, or paste from the clipboard with <kbd>Ctrl+V</kbd>.
 - **Right-click scan on web images:** Choose **"Quét mã QR trong ảnh này"** (Scan QR in this image). If you're offline and the original image can't be reloaded, the extension crops that image's area from a screenshot instead.
 - **Full-tab scan:** Finds every QR code currently visible on the page.
@@ -21,9 +21,9 @@ A lightweight Chrome extension (Manifest V3) that reads QR codes from images, we
 - **Content detection:** Links, Wi‑Fi (shows network name and password, with a copy-password button), VietQR/EMVCo payment codes, email, phone, SMS, vCard contacts, and plain text.
 - **Risky link warnings:** Warns before opening links that use unencrypted `http://`, internationalized lookalike domains (`xn--…`), URL shorteners (`bit.ly`, `tinyurl.com`, `t.co`…), or an `@` that disguises the real domain.
 - **Dangerous scheme blocking:** Never opens `javascript:`, `data:`, `file:`, `vbscript:` or `blob:` links.
-- **No auto-open:** Links open only when you click the button.
+- **No auto-open:** Links open only when you click the button. The real domain is shown in bold so lookalike sites are easier to spot.
 - **Scan history:** The last 50 results are stored locally; click a row to copy it.
-- **Light and dark mode:** Follows your operating system setting.
+- **Light and dark mode:** Click the 🌓 / 🌙 / ☀️ button in the window header to choose Auto (follows your OS), Dark or Light; your choice is remembered.
 - **Restricted page notice:** Shows a notification and a <kbd>!</kbd> badge when used on `chrome://` pages or the Chrome Web Store.
 
 ---
@@ -52,6 +52,8 @@ A lightweight Chrome extension (Manifest V3) that reads QR codes from images, we
 | **Scan a web image** | Right-click an image → **"Quét mã QR trong ảnh này"** | Scans that image directly, no snipping needed. |
 | **Scan the whole tab** | **"Quét cả màn hình tab"** button, or right-click → **"Quét mã QR trên cả màn hình tab"** | Finds every QR code visible on the page. |
 | **Cancel snipping** | <kbd>Esc</kbd> or the **Huỷ** button | Exits snipping mode. A too-small selection (accidental tap) lets you try again. |
+| **Close the result window** | <kbd>Esc</kbd> | Closes the result window after snipping or a right-click scan. |
+| **Switch theme** | 🌓 / 🌙 / ☀️ button in the header | Cycles between Auto, Dark and Light. |
 | **View history** | **"Lịch sử quét"** section in the popup | Click a row to copy; includes a clear-history button. |
 
 Change shortcuts at `chrome://extensions/shortcuts`.
@@ -98,6 +100,7 @@ Change shortcuts at `chrome://extensions/shortcuts`.
 ├── ui.js                Result and history rendering
 ├── popup.html / .js     Window shown when you click the icon
 ├── result.html / .js    Result window for snipping / right-click scans
+├── theme.js             Light/dark/auto theme switch
 ├── style.css            Styles (light/dark)
 ├── lib/jsQR.js          QR decoding library (Apache-2.0)
 └── icons/               Icons

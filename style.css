@@ -18,7 +18,7 @@ main { padding: 12px 14px; }
 .drop small { color: #64748b; }
 .row { display: flex; gap: 8px; margin-top: 10px; }
 button {
-  font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1;
+  font: inherit; font-size: 13px; padding: 7px 14px; min-height: 44px; border-radius: 8px; border: 1px solid #cbd5e1;
   background: #fff; color: #1f2937; cursor: pointer;
 }
 button:hover { background: #f1f5f9; }
@@ -51,26 +51,35 @@ button.danger:hover { background: #fffbeb; }
 .tag.blocked { color: #991b1b; background: #fee2e2; }
 .tag.pay, .tag.wifi { color: #065f46; background: #d1fae5; }
 
-/* Giao diện tối theo hệ điều hành */
-@media (prefers-color-scheme: dark) {
-  body { color: #e2e8f0; background: #0f172a; }
-  header { background: #1e40af; }
-  .drop { background: #172554; border-color: #1d4ed8; }
-  .drop.over { background: #1e3a8a; border-color: #60a5fa; }
-  .drop strong { color: #93c5fd; }
-  .drop small, dt, .hdate, .muted, .linkbtn, summary { color: #94a3b8; }
-  button { background: #1e293b; border-color: #334155; color: #e2e8f0; }
-  button:hover { background: #273449; }
-  button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
-  button.danger { background: #1e293b; border-color: #b45309; color: #fbbf24; }
-  .card { background: #1e293b; border-color: #334155; }
-  #preview { border-color: #334155; }
-  .tag { color: #bfdbfe; background: #1e3a8a; }
-  .tag.blocked { color: #fecaca; background: #7f1d1d; }
-  .tag.pay, .tag.wifi { color: #a7f3d0; background: #064e3b; }
-  .msg { background: #1e293b; }
-  .msg.warn { background: #422006; color: #fde68a; }
-  .msg.err { background: #450a0a; color: #fecaca; }
-  .hrow { border-color: #334155; }
-  .hrow:hover { background: #1e293b; }
-}
+
+.theme-btn { margin: -10px -8px -10px 2px; min-width: 44px; min-height: 44px; padding: 0;
+  background: transparent; border: 0; color: #fff; font-size: 18px; border-radius: 8px; }
+.theme-btn:hover { background: rgba(255,255,255,.15); }
+.domain { font-size: 13px; color: #475569; margin-bottom: 4px; overflow-wrap: anywhere; }
+.domain b { color: #0f172a; font-size: 14px; }
+pre { overflow-wrap: anywhere; }
+
+/* Giao diện tối: theme.js đặt data-theme="dark" (theo hệ điều hành hoặc người dùng chọn) */
+:root[data-theme="dark"] body { color: #e2e8f0; background: #0f172a; }
+:root[data-theme="dark"] header { background: #1e40af; }
+:root[data-theme="dark"] .drop { background: #172554; border-color: #1d4ed8; }
+:root[data-theme="dark"] .drop.over { background: #1e3a8a; border-color: #60a5fa; }
+:root[data-theme="dark"] .drop strong { color: #93c5fd; }
+:root[data-theme="dark"] .drop small, :root[data-theme="dark"] dt, :root[data-theme="dark"] .hdate, :root[data-theme="dark"] .muted, :root[data-theme="dark"] .linkbtn, :root[data-theme="dark"] summary { color: #94a3b8; }
+:root[data-theme="dark"] button { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+:root[data-theme="dark"] button:hover { background: #273449; }
+:root[data-theme="dark"] button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+:root[data-theme="dark"] button.danger { background: #1e293b; border-color: #b45309; color: #fbbf24; }
+:root[data-theme="dark"] .card { background: #1e293b; border-color: #334155; }
+:root[data-theme="dark"] #preview { border-color: #334155; }
+:root[data-theme="dark"] .tag { color: #bfdbfe; background: #1e3a8a; }
+:root[data-theme="dark"] .tag.blocked { color: #fecaca; background: #7f1d1d; }
+:root[data-theme="dark"] .tag.pay, :root[data-theme="dark"] .tag.wifi { color: #a7f3d0; background: #064e3b; }
+:root[data-theme="dark"] .msg { background: #1e293b; }
+:root[data-theme="dark"] .msg.warn { background: #422006; color: #fde68a; }
+:root[data-theme="dark"] .msg.err { background: #450a0a; color: #fecaca; }
+:root[data-theme="dark"] .hrow { border-color: #334155; }
+:root[data-theme="dark"] .hrow:hover { background: #1e293b; }
+:root[data-theme="dark"] .theme-btn { background: transparent; border: 0; color: #fff; }
+:root[data-theme="dark"] .domain { color: #94a3b8; }
+:root[data-theme="dark"] .domain b { color: #f1f5f9; }
